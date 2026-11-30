@@ -43,6 +43,11 @@ def data_uri(name: str) -> str:
 def main() -> None:
     html = (SRC / "page.html").read_text(encoding="utf-8")
     html = html.replace("%%LICENSE%%", (SRC / "FONT-LICENSES.txt").read_text(encoding="utf-8").strip())
+    for clip in ("a", "b"):
+        count = len(list((ROOT / "frames" / clip).glob("*.webp")))
+        if not count:
+            raise SystemExit(f"no frames in layla/frames/{clip}; run layla/make_frames.sh first")
+        html = html.replace(f"%%FRAMES_{clip.upper()}%%", str(count))
     for token, name in TOKENS.items():
         needle = f"%%{token}%%"
         if needle not in html:
