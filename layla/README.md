@@ -1,6 +1,6 @@
 # Layla Pancake — menu & order page
 
-`index.html` is the finished page: one self-contained file (fonts and images inlined), no server or build step needed to host it. Upload it anywhere (Netlify, GitHub Pages, any static host) and point the QR code at it.
+The finished site is two files: `index.html` (fonts and images inlined) and `glass-buttons.css` (the Clutch glass buttons, imported by the page). Upload both together to any static host (Netlify, GitHub Pages…) and point the QR code at it.
 
 ## Change prices or the transfer number
 
@@ -27,3 +27,4 @@ python3 layla/build.py
 - `src/assets/` — photos, the mini pancake, fruit and marshmallow art, fonts
 - `src/FONT-LICENSES.txt` — OFL licenses for the embedded fonts (kept in the built file)
 - `build.py` — inlines everything from `src/` into `index.html`
+- `glass-buttons.css` — the Clutch glass buttons, unchanged. The page sets `class="dark"` on `<html>` and recolours `--accent` to Layla's honey in `src/page.html` (delete those two lines to get the Clutch lime)
