@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" class="dark">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <!--
@@ -56,27 +56,34 @@ a{color:var(--gold)}
 .in:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ───────── Story (scroll) ───────── */
-.stage{position:fixed;inset:0;z-index:1;display:flex;justify-content:center;background:var(--bg);overflow:hidden;--p:0}
+/* the stage is sized to the tallest viewport so the video doesn't re-zoom when the phone's address bar hides */
+.stage{position:fixed;top:0;left:0;right:0;height:100vh;z-index:1;display:flex;justify-content:center;background:var(--bg);overflow:hidden;--p:0}
 .stage-col{position:relative;height:100%;overflow:hidden;background:#1a120c}
+@supports (height:1lvh){.stage{height:100lvh}}
+.st-ui{position:absolute;left:0;right:0;top:0;height:100%}
+@supports (height:1svh){.st-ui{height:100svh}}
 .st-cv{position:absolute;inset:0;width:100%;height:100%;display:block;background:#1a120c url(%%POSTER%%) center/cover no-repeat}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,7,5,.6) 0%,rgba(10,7,5,0) 22%,rgba(10,7,5,0) 48%,rgba(10,7,5,.82) 100%)}
 .hero{position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + 108px);padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;pointer-events:none;
   clip-path:inset(0 0 0 calc(min(var(--p) / .1,1) * 100%));opacity:calc(1 - min(var(--p) / .11,1));filter:blur(calc(min(var(--p) / .1,1) * 6px))}
 .eyebrow-st{font-size:11px;font-weight:500;letter-spacing:.24em;color:rgba(246,235,218,.82)}
 .hero h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(46px,13vw,66px);line-height:.95;letter-spacing:-.01em;color:#FFF5E6;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.st-ar{font-family:var(--ar);font-size:15px;line-height:1.6;color:rgba(255,245,230,.86)}
+.st-sub{font-size:15px;line-height:1.6;color:rgba(255,245,230,.86);text-shadow:0 1px 12px rgba(0,0,0,.4)}
 .cap{position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + 96px);padding:0 24px;text-align:center;pointer-events:none}
 .cap .t{font-family:var(--serif);font-style:italic;font-size:clamp(42px,11.5vw,58px);line-height:1;color:#FFF5E6;text-shadow:0 2px 24px rgba(0,0,0,.4)}
-.cap .st-ar{margin-top:10px}
+.cap .st-sub{margin-top:10px}
 .c1{opacity:clamp(0,min((var(--p) - .15) / .025,(.33 - var(--p)) / .025),1)}
 .c2{opacity:clamp(0,min((var(--p) - .47) / .025,(.6 - var(--p)) / .025),1)}
 .c3{opacity:clamp(0,min((var(--p) - .65) / .025,(.8 - var(--p)) / .025),1)}
 .c4{opacity:clamp(0,(var(--p) - .87) / .03,1)}
 .c4 .t{font-size:clamp(46px,13vw,66px)}
+.stage[dir=rtl]{font-family:var(--ar)}
+.stage[dir=rtl] .hero h1,.stage[dir=rtl] .cap .t{font-family:var(--ar);font-style:normal;font-weight:600;letter-spacing:0;line-height:1.35}
+.stage[dir=rtl] .cap .t{font-size:clamp(30px,8.8vw,40px)}
+.stage[dir=rtl] .hero h1,.stage[dir=rtl] .c4 .t{font-size:clamp(34px,10vw,46px)}
+.stage[dir=rtl] .eyebrow-st{letter-spacing:0;font-size:13px}
 .cue{position:absolute;left:50%;bottom:calc(var(--safe-b) + 30px);transform:translateX(-50%);opacity:calc(1 - min(var(--p) / .04,1));pointer-events:none}
 .cue .glass{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 18px;border-radius:999px;white-space:nowrap;font-size:13px;color:var(--ink)}
-.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
-.bar i{display:block;height:100%;background:var(--amber);transform:scaleX(var(--p));transform-origin:0 50%}
 .spacer{height:600vh}
 
 /* ───────── Pile (pancakes + sauce + toppings) ───────── */
@@ -207,7 +214,9 @@ a{color:var(--gold)}
 .pills{display:flex;gap:5px}
 .pills i{display:block;width:14px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);transition:width .35s var(--spring),background-color .3s ease}
 .pills i.done{background:#F6EBDA}.pills i.now{width:26px;background:var(--amber)}
+.tb-right{flex:none;display:flex;align-items:center;gap:8px}
 .order-btn{flex:none;padding:0 16px 0 18px}
+:root[lang=ar] .order-btn{font-family:var(--ar)}
 .order-btn .ar{font-weight:500;opacity:.82}
 .topbar .segmented{flex:none}
 .topbar .segmented button{flex:none;min-width:40px;height:36px;padding:0 10px;font-size:13px}
@@ -253,21 +262,21 @@ a{color:var(--gold)}
     <canvas class="st-cv" id="storyCv"></canvas>
     <div class="shade"></div>
 
-    <div class="hero">
-      <div class="eyebrow-st">MINI PANCAKES · MADE TO ORDER</div>
-      <h1>Little pancakes.<br>Big pour.</h1>
-      <div class="st-ar" lang="ar" dir="rtl">ميني بانكيك… يتسوّى لك على الطاير</div>
+    <div class="st-ui">
+      <div class="hero">
+        <div class="eyebrow-st" data-t="heroEyebrow">MINI PANCAKES · MADE TO ORDER</div>
+        <h1 data-th="heroTitle">Little pancakes.<br>Big pour.</h1>
+        <div class="st-sub" data-t="heroSub">Made fresh while you wait.</div>
+      </div>
+
+      <div class="cue"><div class="glass"><span data-t="cue">Scroll to pour</span>
+        <svg class="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+
+      <div class="cap c1"><div class="t" data-th="cap1">Pour it slow.</div></div>
+      <div class="cap c2"><div class="t" data-th="cap2">Fresh batter,<br>every order.</div></div>
+      <div class="cap c3"><div class="t" data-th="cap3">Golden. Fluffy.<br>Yours.</div></div>
+      <div class="cap c4"><div class="t" data-th="cap4">Your turn.</div><div class="st-sub" data-t="cap4Sub">Build your box on the griddle.</div></div>
     </div>
-
-    <div class="cue"><div class="glass"><span>Scroll to pour</span><span style="opacity:.4">·</span><span class="ar" lang="ar">اسحب لتحت</span>
-      <svg class="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
-
-    <div class="cap c1"><div class="t">Pour it slow.</div><div class="st-ar" lang="ar" dir="rtl">على مهلك… خلّه يسيح</div></div>
-    <div class="cap c2"><div class="t">Fresh batter,<br>every order.</div><div class="st-ar" lang="ar" dir="rtl">عجينة طازجة مع كل طلب</div></div>
-    <div class="cap c3"><div class="t">Golden. Fluffy.<br>Yours.</div><div class="st-ar" lang="ar" dir="rtl">ذهبية وهشّة… وتذوب بفمك</div></div>
-    <div class="cap c4"><div class="t">Your turn.</div><div class="st-ar" lang="ar" dir="rtl">الحين دورك… ركّب طلبك على القريل</div></div>
-
-    <div class="bar"><i></i></div>
   </div>
 </div>
 <div class="spacer" aria-hidden="true"></div>
@@ -326,13 +335,15 @@ a{color:var(--gold)}
     <div class="brand" id="brand" hidden>Layla Pancake</div>
     <div class="pills" id="pills" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
-  <button type="button" class="btn btn-glass order-btn" id="orderBtn" data-act="openOrder">
-    <span>Order</span><span class="ar" lang="ar">اطلب</span>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </button>
-  <div class="glass segmented" id="langSeg" role="tablist" aria-label="Language" hidden>
-    <button type="button" role="tab" class="ar-b" data-act="setAr" lang="ar">ع</button>
-    <button type="button" role="tab" data-act="setEn" lang="en">EN</button>
+  <div class="tb-right">
+    <div class="glass segmented" id="langSeg" role="tablist" aria-label="Language">
+      <button type="button" role="tab" class="ar-b" data-act="setAr" lang="ar">ع</button>
+      <button type="button" role="tab" data-act="setEn" lang="en">EN</button>
+    </div>
+    <button type="button" class="btn btn-glass order-btn" id="orderBtn" data-act="openOrder">
+      <span data-t="order">Order</span>
+      <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
   </div>
 </header>
 
@@ -405,7 +416,9 @@ var T = {
     boxes: 'Boxes', transferTo: 'Transfer to Layla', copy: 'Copy', copied: 'Copied', copyFail: 'Hold to copy', edit: 'Edit',
     send: "I've transferred — send on WhatsApp", hint: 'WhatsApp opens with your order already written. Attach the transfer receipt, then hit send.',
     sentT: 'Sent to Layla.', sentS: 'Keep an eye on WhatsApp for her reply.', again: "WhatsApp didn't open? Send again", newOrder: 'New order',
-    dec: 'One less box', inc: 'One more box'
+    dec: 'One less box', inc: 'One more box',
+    order: 'Order', heroEyebrow: 'MINI PANCAKES · MADE TO ORDER', heroTitle: 'Little pancakes.<br>Big pour.', heroSub: 'Made fresh while you wait.',
+    cue: 'Scroll to pour', cap1: 'Pour it slow.', cap2: 'Fresh batter,<br>every order.', cap3: 'Golden. Fluffy.<br>Yours.', cap4: 'Your turn.', cap4Sub: 'Build your box on the griddle.'
   },
   ar: {
     devRole: 'تصميم وتطوير', devName: 'عبدالإله',
@@ -423,7 +436,9 @@ var T = {
     boxes: 'عدد العلب', transferTo: 'حوّل على رقم ليلى', copy: 'نسخ', copied: 'تم النسخ', copyFail: 'اضغط مطوّل وانسخ', edit: 'تعديل',
     send: 'حوّلت — أرسل الطلب على الواتساب', hint: 'بينفتح الواتساب والطلب مكتوب جاهز، أرفق صورة التحويل واضغط إرسال.',
     sentT: 'طلبك راح لليلى', sentS: 'انتبه للواتساب، بترد عليك.', again: 'ما انفتح الواتساب؟ أرسل مرة ثانية', newOrder: 'طلب جديد',
-    dec: 'علبة أقل', inc: 'علبة زيادة'
+    dec: 'علبة أقل', inc: 'علبة زيادة',
+    order: 'اطلب', heroEyebrow: 'ميني بانكيك · يتسوّى بطلبك', heroTitle: 'حبّات صغيرة…<br>وصبّة كبيرة', heroSub: 'ميني بانكيك يتسوّى لك على الطاير',
+    cue: 'اسحب لتحت', cap1: 'على مهلك…<br>خلّه يسيح', cap2: 'عجينة طازجة<br>مع كل طلب', cap3: 'ذهبية وهشّة…<br>وتذوب بفمك', cap4: 'الحين دورك', cap4Sub: 'ركّب طلبك على القريل'
   }
 };
 
@@ -467,11 +482,11 @@ var ICON = {
 var saved = {};
 try { saved = JSON.parse(window.localStorage.getItem('layla-pancake') || '{}') || {}; } catch (e) { saved = {}; }
 var S = {
-  orderOpen: false, devOpen: false, lang: saved.lang === 'en' ? 'en' : 'ar', step: 0,
+  orderOpen: false, devOpen: false, lang: saved.langPicked && saved.lang === 'ar' ? 'ar' : 'en', langPicked: !!saved.langPicked, step: 0,
   name: saved.name || '', car: saved.car || '', phone: saved.phone || '', tried: false,
   size: null, sauce: null, fruits: [], marsh: null, qty: 1, copied: '', sent: false
 };
-function save() { try { window.localStorage.setItem('layla-pancake', JSON.stringify({ lang: S.lang, name: S.name, car: S.car, phone: S.phone })); } catch (e) {} }
+function save() { try { window.localStorage.setItem('layla-pancake', JSON.stringify({ lang: S.lang, langPicked: S.langPicked, name: S.name, car: S.car, phone: S.phone })); } catch (e) {} }
 
 function money(v) { return S.lang === 'ar' ? v + ' ر.س' : v + ' SAR'; }
 function minis(n) { return S.lang === 'ar' ? (n <= 10 ? 'حبات' : 'حبة') : 'minis'; }
@@ -706,7 +721,9 @@ function applyLang() {
   document.documentElement.lang = S.lang;
   orderCol.setAttribute('dir', ar ? 'rtl' : 'ltr'); orderCol.setAttribute('lang', S.lang);
   var dev = $('#devCard'); dev.setAttribute('dir', ar ? 'rtl' : 'ltr'); dev.style.fontFamily = ar ? 'var(--ar)' : 'var(--en)';
+  stage.setAttribute('dir', ar ? 'rtl' : 'ltr');
   $$('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (t[k] != null) el.textContent = t[k]; });
+  $$('[data-th]').forEach(function (el) { var k = el.getAttribute('data-th'); if (t[k] != null) el.innerHTML = t[k]; });
   $$('[data-ph]').forEach(function (el) { el.placeholder = t[el.getAttribute('data-ph')]; });
   $$('.arr').forEach(function (el) { el.classList.toggle('flip', ar); });
   $('#devBtn').setAttribute('aria-label', t.devAria);
@@ -821,7 +838,6 @@ function render() {
 
   /* top bar */
   $('#orderBtn').hidden = S.orderOpen;
-  $('#langSeg').hidden = !S.orderOpen;
   $('#brand').hidden = !S.orderOpen;
   var showPills = S.orderOpen && S.step >= 1;
   $('#pills').hidden = !showPills;
@@ -970,8 +986,8 @@ var ACT = {
   toggleDev: function () { set({ devOpen: !S.devOpen }); },
   closeDev: function () { set({ devOpen: false }); },
   openOrder: openOrder, closeOrder: closeOrder,
-  setAr: function () { set({ lang: 'ar' }); save(); },
-  setEn: function () { set({ lang: 'en' }); save(); },
+  setAr: function () { set({ lang: 'ar', langPicked: true }); save(); },
+  setEn: function () { set({ lang: 'en', langPicked: true }); save(); },
   size: function (b) { set({ size: +b.getAttribute('data-v') }); },
   sauce: function (b) { set({ sauce: b.getAttribute('data-v') }); },
   fruit: function (b) { var id = b.getAttribute('data-v'); set({ fruits: S.fruits.indexOf(id) >= 0 ? S.fruits.filter(function (y) { return y !== id; }) : S.fruits.concat([id]) }); },
