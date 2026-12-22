@@ -13,10 +13,12 @@ const plane = (x0, x1, y0, y1, H = 360) => {
 };
 const chips = (names, on) => { const c = el('<div class="chips"></div>'); names.forEach((t, i) => { const b = el(`<button class="chip" type="button" aria-pressed="${!i}">${t}</button>`); b.onclick = () => { [...c.children].forEach(x => x.setAttribute('aria-pressed', x === b)); on(i); }; c.append(b); }); return c; };
 const slider = (label, min, max, step, val, on) => { const l = el(`<label><span></span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`), i = l.lastChild, s = l.firstChild; const up = () => { s.innerHTML = label(+i.value); }; i.oninput = () => { up(); on(+i.value); }; up(); return l; };
-const shell = (box, ...parts) => { box.className = 'w'; box.replaceChildren(...parts); };
+// المنحنى ينرسم من اليسار أول مرة يظهر فيها على الشاشة
+const drawIn = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; drawIn.unobserve(e.target); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; e.target.querySelectorAll('.f,.h').forEach(p => { const n = p.getTotalLength(); p.animate([{ strokeDasharray: `${n} ${n}`, strokeDashoffset: n }, { strokeDasharray: `${n} ${n}`, strokeDashoffset: 0 }], { duration: 700, easing: 'cubic-bezier(.77,0,.175,1)' }); }); }), { threshold: .4 });
+const shell = (box, ...parts) => { box.className = 'w'; box.replaceChildren(...parts); drawIn.observe(box); };
 
 window.WIDGETS = {
-  riemann(box) {
+  riemann(box, demo) {
     let N = 6, mode = 0; const P = plane(-.4, 3.25, -1.6, 10), f = x => 9 - x * x, g = el('<div></div>'), o = el('<div class="out" aria-live="polite"></div>');
     const draw = () => {
       const dx = 3 / N, off = [0, 1, .5][mode]; let sum = 0, r = '';
@@ -24,7 +26,9 @@ window.WIDGETS = {
       g.innerHTML = P.svg(r + P.axes([1, 2, 3], [3, 6, 9]) + `<path class="f" d="${P.path(f, 0, 3)}"/><text class="big" x="430" y="60">y = 9 − x²</text>`, 'مستطيلات تحت المنحنى 9 ناقص x تربيع');
       o.innerHTML = `<span>مجموع المستطيلات <b>${n(sum)}</b></span><span>المساحة الحقيقية <b>18</b></span>`;
     };
-    shell(box, chips(['يسار', 'يمين', 'منتصف'], i => { mode = i; draw(); }), g, slider(v => `المستطيلات ${v}`, 2, 60, 1, N, v => { N = v; draw(); }), o); draw();
+    shell(box, chips(['يسار', 'يمين', 'منتصف'], i => { mode = i; draw(); }), g, slider(v => `المستطيلات ${v}`, 2, 60, 1, N, v => { run = 0; N = v; draw(); }), o); draw();
+    // أول زيارة: المستطيلات تزيد لحالها لين 24 وتوقف أول ما تلمس الشريط
+    let run = 0; if (demo) { const i = box.querySelector('input'), t0 = performance.now() + 500; run = 1; const tick = t => { if (!run || !box.isConnected) return; const k = Math.min(1, Math.max(0, (t - t0) / 1400)), v = Math.round(6 + 18 * (1 - (1 - k) ** 3)); if (v !== N) { N = v; i.value = v; i.previousSibling.textContent = `المستطيلات ${v}`; draw(); } if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
   },
   taylor(box) {
     const fact = k => k < 2 ? 1 : k * fact(k - 1);
